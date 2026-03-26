@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>寶寶許願池 - Wireframe Sketch</title>
+    <style>
+        body { font-family: -apple-system, sans-serif; background: #f9f9f9; color: #333; margin: 0; padding: 20px; }
+        .sketch-container { border: 2px solid #ddd; padding: 20px; max-width: 600px; margin: auto; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .header { border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 20px; text-align: center; }
+        .item-card { border: 1px solid #ccc; border-radius: 8px; padding: 15px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; }
+        .item-info { flex-grow: 1; }
+        .item-title { font-weight: bold; font-size: 1.1em; }
+        .item-status { font-size: 0.9em; color: #666; margin-top: 5px; }
+        .btn { padding: 10px 15px; border: 1px solid #333; background: #fff; cursor: pointer; border-radius: 4px; font-size: 0.9em; }
+        .btn:disabled { border-color: #ccc; color: #ccc; cursor: not-allowed; }
+        .footer { margin-top: 40px; font-size: 0.8em; text-align: center; color: #999; }
+        .form-overlay { display: none; background: rgba(0,0,0,0.1); border: 2px solid #333; padding: 15px; margin-top: 10px; }
+        /* Simulation of interaction state */
+        .claimed { background: #f0f0f0; border-style: dashed; }
+    </style>
+</head>
+<body>
+    <div class="sketch-container">
+        <div class="header">
+            <h1>🍼 寶寶許願池</h1>
+            <p>為即將誕生的寶貝準備一份充滿愛的禮物</p>
+        </div>
+
+        <!-- 物品列表 -->
+        <div class="item-card">
+            <div class="item-info">
+                <div class="item-title">A01 - 嬰兒推車 (穩定性高)</div>
+                <div class="item-status">狀態：待認領</div>
+            </div>
+            <button class="btn">我要認領</button>
+        </div>
+
+        <div class="item-card claimed">
+            <div class="item-info">
+                <div class="item-title">A02 - 溫奶器</div>
+                <div class="item-status">已由 <span style="font-style: italic;">神祕的大學室友</span> 認領 (確認中)</div>
+            </div>
+            <button class="btn" disabled>無法認領</button>
+        </div>
+
+        <div class="item-card">
+            <div class="item-info">
+                <div class="item-title">A03 - 嬰兒包巾 (純棉)</div>
+                <div class="item-status">狀態：待認領</div>
+            </div>
+            <button class="btn">我要認領</button>
+        </div>
+
+        <!-- 認領表單示意 -->
+        <div class="form-overlay" style="display: block;">
+            <p><strong>認領登記</strong> (ISO 27001 隱私模式)</p>
+            <div style="margin-bottom: 10px;">
+                <label>真實姓名 (僅管理員可見): </label><br/>
+                <input type="text" placeholder="王大明" style="width: 100%; border: 1px solid #333; padding: 5px;"/>
+            </div>
+            <div style="margin-bottom: 10px;">
+                <label>對外顯示暱稱: </label><br/>
+                <input type="text" placeholder="神祕的大學室友" style="width: 100%; border: 1px solid #333; padding: 5px;"/>
+            </div>
+            <button class="btn" style="background: #333; color: #fff; width: 100%;">確認認領 (Append-Only Log)</button>
+        </div>
+
+        <div class="footer">
+            <p>© 2026 寶寶許願池 | Vibe Coding Powered by gstack</p>
+        </div>
+    </div>
+</body>
+</html>
