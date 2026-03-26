@@ -53,12 +53,15 @@
 - Windows 環境下的 `gh-pages` 頻繁出現 `ENAMETOOLONG` 錯誤，修復成本高且不穩定。
 
 ### 修復方案
-- **引入 GitHub Actions**：
+- **引進 GitHub Actions**：
   - 建立了 `.github/workflows/deploy.yml`。
   - **優點**：在 Linux 環境執行，避開 Windows 路徑限制；全自動化，只需 `git push` 即可。
+- **Git 狀態修復**：
+  - 修正了 `gh-pages` 產生的 `.cache` 資料夾導致 git 無法索引的問題。
+  - 在根目錄建立了 `.gitignore` 以正確排除 `node_modules` 與 `dist`。
 - **操作變更**：
   - 未來只需執行 `git add .` -> `git commit -m "..."` -> `git push`。
-  - GitHub 會自動處理安裝、編譯與部署至 `gh-pages` 分支。
+  - GitHub 會自動完成後續所有部署工作。
 
 ---
 *紀錄人：Antigravity AI (協助開發助手)*

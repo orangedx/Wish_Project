@@ -27,11 +27,15 @@ jobs:
       - name: Install and Build 🔧
         run: |
           cd frontend
-          npm install
+          npm ci
           npm run build
+
+      - name: List files (Debug) 📂
+        run: ls -R frontend/dist
 
       - name: Deploy 🚀
         uses: JamesIves/github-pages-deploy-action@v4
         with:
           folder: frontend/dist
           branch: gh-pages
+          clean: true
