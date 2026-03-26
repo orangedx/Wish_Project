@@ -1,4 +1,8 @@
-# 🍼 寶寶許願池 - 一鍵編譯腳本 (deploy.ps1)
+param (
+    [Switch]$Repair  # 🔧 強制執行深層清理並重新安裝
+)
+
+# 🍼 寶寶許願池 - 一鍵編譯與修復腳本 (deploy.ps1)
 
 $NODE_DIR = "C:\Program Files\nodejs"
 $NODE_PATH = Join-Path $NODE_DIR "npm.cmd"
@@ -6,11 +10,32 @@ $NODE_PATH = Join-Path $NODE_DIR "npm.cmd"
 # 強制將 Node.js 路徑加入本次 Session 的 PATH
 $env:PATH = "$NODE_DIR;" + $env:PATH
 
-Write-Host "--- 🍼 開始編譯前端專案 ---" -ForegroundColor Cyan
+function Perform-DeepClean {
+    Write-Host "⚠️ 正在執行深層清理與修復..." -ForegroundColor Yellow
+    if (Test-Path "node_modules") {
+        Write-Host "-> 移除 node_modules..."
+        Remove-Item -Recurse -Force node_modules
+    }
+    if (Test-Path "package-lock.json") {
+        Write-Host "-> 移除 package-lock.json..."
+        Remove-Item -Force package-lock.json
+    }
+    Write-Host "-> 清除 npm 快取..."
+    & $NODE_PATH cache clean --force
+    Write-Host "-> 重新安裝依賴..."
+    & $NODE_PATH install
+}
+
+Write-Host "--- 🍼 開始前端專案程序 ---" -ForegroundColor Cyan
 
 if (Test-Path $NODE_PATH) {
     Set-Location frontend
-    Write-Host "[1/3] 正在安裝並優化依賴..."
+    
+    if ($Repair) {
+        Perform-DeepClean
+    }
+
+    Write-Host "[1/3] 正在檢查依賴狀況..."
     & $NODE_PATH install --prefer-offline
     & $NODE_PATH run update-browserslist  # 執行 npx update-browserslist-db@latest
 
@@ -21,9 +46,27 @@ if (Test-Path $NODE_PATH) {
         Write-Host "✅ 編譯成功！請將 frontend/dist 目錄內容部署至 GitHub Pages。" -ForegroundColor Green
     }
     else {
-        Write-Host "❌ 編譯失敗，正在嘗試修復 browserslist 並重試..." -ForegroundColor Yellow
+        Write-Host "❌ 編譯失敗，正在嘗試自動修復..." -ForegroundColor Yellow
+        # 第一次失敗，先嘗試簡單修復
         & $NODE_PATH exec update-browserslist-db@latest -- -y
         & $NODE_PATH run build
+        
+        if ($LASTEXITCODE -ne 0) {
+            Write-Host "‼️ 依然編譯失敗。是否要嘗試深層清理並重新安裝？(Y/N)" -ForegroundColor Red
+            $choice = Read-Host
+            if ($choice -eq 'Y' -or $choice -eq 'y') {
+                Perform-DeepClean
+                Write-Host "正在嘗試最後一次編譯..."
+                & $NODE_PATH run build
+                if ($LASTEXITCODE -eq 0) {
+                    Write-Host "✅ 深層清理後編譯成功！" -ForegroundColor Green
+                } else {
+                    Write-Host "❌ 即使深層清理後依然失敗，請檢查原始碼或報錯訊息。" -ForegroundColor Red
+                }
+            }
+        } else {
+            Write-Host "✅ 自動修復 browserslist 後編譯成功！" -ForegroundColor Green
+        }
     }
     Set-Location ..
 }
