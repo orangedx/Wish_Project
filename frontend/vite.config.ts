@@ -5,6 +5,7 @@ import autoprefixer from 'autoprefixer'
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: '/Wish_Project/',
   plugins: [vue()],
   css: {
     postcss: {
