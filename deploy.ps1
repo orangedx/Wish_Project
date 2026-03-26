@@ -43,7 +43,9 @@ if (Test-Path $NODE_PATH) {
     & $NODE_PATH run build
     
     if ($LASTEXITCODE -eq 0) {
-        Write-Host "✅ 編譯成功！請將 frontend/dist 目錄內容部署至 GitHub Pages。" -ForegroundColor Green
+        Write-Host "✅ 編譯成功！" -ForegroundColor Green
+        Write-Host "💡 提示：您可以執行以下指令部署至 GitHub Pages：" -ForegroundColor Cyan
+        Write-Host "   npm run deploy (在 frontend 目錄下)" -ForegroundColor Yellow
     }
     else {
         Write-Host "❌ 編譯失敗，正在嘗試自動修復..." -ForegroundColor Yellow
